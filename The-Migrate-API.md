@@ -30,7 +30,7 @@ The foreign key will be named after the following pattern: `fk_<identifier>`. Th
 ```perl
 $mh->add_foreign_key('articles', 'authors');
 ```
-Creates a foreign key for column `author_id` at table `articles` (column must exists) that references column `id` at table `authors`. The `id` column naming can be customized using the `db/config.pl` file. See the [setup action](https://github.com/juank-pa/Perl-Migrate/blob/master/README.md#the-setup-action).
+Creates a foreign key for column `author_id` at table `articles` (column must exists) that references column `id` at table `authors`.
 
 **Creating a foreign key on a specific column**
 ```perl
@@ -50,6 +50,8 @@ The options hash can include the following keys:
 * **name:** The constraint name. Defaults to `fk_<identifier>`.
 * **on_delete:** Action that happens ON DELETE. Valid values are 'nullify', 'cascade' and 'restrict'.
 * **on_update:** Action that happens ON UPDATE. Valid values are 'nullify', 'cascade' and 'restrict'.
+
+**Note:** The `id` column naming can be customized using the `db/config.pl` file. See the [setup action](https://github.com/juank-pa/Perl-Migrate/blob/master/README.md#the-setup-action).
 
 ## Migrate Table
 
