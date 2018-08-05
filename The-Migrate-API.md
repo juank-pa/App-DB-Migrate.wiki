@@ -2,7 +2,54 @@ The migrate API is a perl library that allows executing schema changes against a
 
 ## Migrate Handler
 
-TODO: Provide documentation
+Every migration file will pass two parameteres. The first one `$mh` is `Migrate::Handler` object that allows performing specific schema changes to a database. The following describes the migration handler API:
+
+### add_column(table_name, column_name, type, options = {})
+
+Adds a new `type` column named `column_name` to `table_name`.
+
+The type parameter is a string specifying the migration type, which is one of the following: `string`, `char`, `text`, `integer`, `bigint`, `float`, `decimal`, `numeric`, `datetime`, `time`, `date`, `binary`, `boolean`. You may use a type not in this list as long as it is supported by the specific migrate handle driver plugin.
+
+The `options` options (passed as a hashref) are:
+
+* **limit:** Requests a maximum column length.
+* **default:** The column's default value. Use nil for NULL.
+* **null:** Allows or disallows NULL values in the column.
+* **precision:** Specifies the precision for the `decimal` and `numeric` columns.
+* **scale:** Specifies the scale for the `decimal` and `numeric` columns.
+
+**Note:** The precision is the total number of significant digits, and the scale is the number of digits that can be stored following the decimal point. Please be aware of different RDBMS implementations behavior with `decimal` columns.
+
+### add_foreign_key(from_table, to_table, options = {})
+
+Adds a new foreign key. `from_table` is the table with the key column, `to_table` contains the referenced primary key.
+
+The foreign key will be named after the following pattern: `fk_<identifier>`. The `identifier` is generated from the `from_table` and `column`. A custom name can be specified with the `name` option.
+
+**Creating a simple foreign key**
+```perl
+$mh->add_foreign_key('articles', 'authors');
+```
+Creates a foreign key for column `author_id` at table `articles` (column must exists) that references column `id` at table `authors`. The `id` column naming can be customized using the `db/config.pl` file. See the [setup action](https://github.com/juank-pa/Perl-Migrate/blob/master/README.md#the-setup-action).
+
+**Creating a foreign key on a specific column**
+```perl
+$mh->add_foreign_key('articles', 'users', { column => 'my_author_id', primary_key => 'lng_id' });
+```
+Creates a foreign key for column `my_author_id` at table `articles` (column must exists) that references column `lng_id` at table `authors`.
+
+**Creating a cascading foreign key**
+```perl
+$mh->add_foreign_key('articles', 'authors', { on_delete => 'cascade' });
+```
+
+The options hash can include the following keys:
+
+* **column:** The foreign key column name on `from_table`. Defaults to `<singularized_to_table>_id`.
+* **primary_key:** The primary key column name on `to_table`. Defaults to `id`.
+* **name:** The constraint name. Defaults to `fk_<identifier>`.
+* **on_delete:** Action that happens ON DELETE. Valid values are 'nullify', 'cascade' and 'restrict'.
+* **on_update:** Action that happens ON UPDATE. Valid values are 'nullify', 'cascade' and 'restrict'.
 
 ## Migrate Table
 
