@@ -74,7 +74,7 @@ $mh->add_index('accounts', ['branch_id', 'party_id'], { unique => 1 });
 $mh->add_index('accounts', ['branch_id', 'party_id'], { unique => 1, name => 'by_branch_party' })
 ```
 
-Creating an index with a sort order (desc or asc, asc is the default)
+**Creating an index with a sort order (desc or asc, asc is the default)**
 ```perl
 $mh->add_index('accounts', ['branch_id', 'party_id', 'surname'], { order => { branch_id => 'desc', party_id => 'asc' } });
 ```
