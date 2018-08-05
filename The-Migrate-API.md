@@ -48,8 +48,8 @@ The options hash can include the following keys:
 * **column:** The foreign key column name on `from_table`. Defaults to `<singularized_to_table>_id`.
 * **primary_key:** The primary key column name on `to_table`. Defaults to `id`.
 * **name:** The constraint name. Defaults to `fk_<identifier>`.
-* **on_delete:** Action that happens ON DELETE. Valid values are 'nullify', 'cascade' and 'restrict'.
-* **on_update:** Action that happens ON UPDATE. Valid values are 'nullify', 'cascade' and 'restrict'.
+* **on_delete:** Action that happens ON DELETE. Valid values are `nullify`, `cascade` and `restrict`.
+* **on_update:** Action that happens ON UPDATE. Valid values are `nullify`, `cascade` and `restrict`.
 
 **Note:** The `id` column naming can be customized using the `db/config.pl` file. See the [setup action](https://github.com/juank-pa/Perl-Migrate/blob/master/README.md#the-setup-action).
 
