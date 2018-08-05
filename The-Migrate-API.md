@@ -53,6 +53,39 @@ The options hash can include the following keys:
 
 **Note:** The `id` column naming can be customized using the `db/config.pl` file. See the [setup action](https://github.com/juank-pa/Perl-Migrate/blob/master/README.md#the-setup-action).
 
+### add_index(table_name, column_name, options = {})
+
+Adds a new index to the table. `column_name` can be a single string, or an arrayref of strings.
+
+The index will be named after the table and the column name(s), unless you pass the `name` option.
+
+**Creating a simple index**
+```perl
+add_index(:suppliers, :name)
+```
+
+**Creating a unique index**
+```perl
+add_index(:accounts, [:branch_id, :party_id], unique: true)
+```
+
+**Creating a named index**
+```perl
+add_index(:accounts, [:branch_id, :party_id], unique: true, name: 'by_branch_party')
+```
+
+**Creating an index with specific key length**
+```perl
+add_index(:accounts, :name, name: 'by_name', length: 10)
+```
+
+Creating an index with a sort order (desc or asc, asc is the default)
+```perl
+add_index(:accounts, [:branch_id, :party_id, :surname], order: {branch_id: :desc, party_id: :asc})
+```
+
+More options could be added by specific migrate driver plugins.
+
 ## Migrate Table
 
 TODO: Provide documentation
