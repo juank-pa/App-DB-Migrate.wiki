@@ -124,6 +124,15 @@ Adds timestamps (`created_at` and `updated_at`) columns to `table_name`. Additio
 $mh->add_timestamps('suppliers', { null => 0 });
 ```
 
+### change_column(table_name, column_name, type, options = {})
+
+Changes the column's definition according to the new options. See add_column for details of the options you can use.
+
+```perl
+$mh->change_column('suppliers', 'name', 'string', { limit => 80 });
+$mh->change_column('accounts', 'description', 'text');
+```
+
 ## Migrate Table
 
 TODO: Provide documentation
