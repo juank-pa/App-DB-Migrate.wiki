@@ -134,7 +134,7 @@ Creates a new join table with the name created using the lexical order of the fi
 
 ```perl
 # Creates a table called 'assemblies_parts' with no id.
-create_join_table(:assemblies, :parts)
+$mh->create_join_table('assemblies', 'parts');
 ```
 
 You can pass an options hashref which can include the following keys:
