@@ -233,7 +233,7 @@ $mh->remove_foreign_key('accounts', { column: :owner_id });
 $mh->remove_foreign_key('accounts', { name => 'special_fk_name' });
 ```
 
-The options hash accepts the same keys as add_foreign_key.
+The options hash accepts the same keys as [add_foreign_key](#add_foreign_keyfrom_table-to_table-options--).
 
 ## remove_index(table_name, options = {})
 
