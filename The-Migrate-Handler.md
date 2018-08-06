@@ -1,6 +1,6 @@
 Every migration file will pass two parameteres. The first one `$mh` is `Migrate::Handler` object that allows performing specific schema changes to a database. The following describes the migration handler API:
 
-### add_column(table_name, column_name, type, options = {})
+# add_column(table_name, column_name, type, options = {})
 
 Adds a new `type` column named `column_name` to `table_name`.
 
@@ -16,7 +16,7 @@ The `options` options (passed as a hashref) are:
 
 **Note:** The precision is the total number of significant digits, and the scale is the number of digits that can be stored following the decimal point. Please be aware of different RDBMS implementations behavior with `decimal` columns.
 
-### add_foreign_key(from_table, to_table, options = {})
+# add_foreign_key(from_table, to_table, options = {})
 
 Adds a new foreign key. `from_table` is the table with the key column, `to_table` contains the referenced primary key.
 
@@ -49,7 +49,7 @@ The options hash can include the following keys:
 
 **Note:** The `id` column naming can be customized using the `db/config.pl` file. See the [setup action](https://github.com/juank-pa/Perl-Migrate/blob/master/README.md#the-setup-action).
 
-### add_index(table_name, column_name, options = {})
+# add_index(table_name, column_name, options = {})
 
 Adds a new index to the table. `column_name` can be a single string, or an arrayref of strings.
 
@@ -77,7 +77,7 @@ $mh->add_index('accounts', ['branch_id', 'party_id', 'surname'], { order => { br
 
 More options could be added by specific migrate driver plugins.
 
-### add_reference(table_name, ref_name, options = {})
+# add_reference(table_name, ref_name, options = {})
 
 Adds a reference. The reference column is an `integer` by default, the `type` option can be used to specify a different type.
 
@@ -113,14 +113,14 @@ $mh->add_reference('products', 'supplier', { foreign_key => 1 });
 $mh->add_reference('products', 'supplier', { foreign_key => { column => 'my_supplier', to_table => 'firms' } });
 ```
 
-### add_timestamps(table_name, options = {})
+# add_timestamps(table_name, options = {})
 Adds timestamps (`created_at` and `updated_at`) columns to `table_name`. Additional options (like `null`) are forwarded to `add_column`.
 
 ```perl
 $mh->add_timestamps('suppliers', { null => 0 });
 ```
 
-### change_column(table_name, column_name, type, options = {})
+# change_column(table_name, column_name, type, options = {})
 
 Changes the column's definition according to the new options. See [add_column](#add_columntable_name-column_name-type-options--) for details of the options you can use.
 
@@ -128,7 +128,3 @@ Changes the column's definition according to the new options. See [add_column](#
 $mh->change_column('suppliers', 'name', 'string', { limit => 80 });
 $mh->change_column('accounts', 'description', 'text');
 ```
-
-## Migrate Table
-
-TODO: Provide documentation
