@@ -148,7 +148,7 @@ $mh->create_table('suppliers', sub {
 **Block form, with shorthand**
 ```perl
 # You can also use the column types as method calls, rather than calling the column method.
-create_table('suppliers', sub {
+$mh->create_table('suppliers', sub {
   my $th = shift;
   $th->string('name', { limit => 60 });
   # Other fields here
@@ -164,7 +164,7 @@ The options hash can include the following keys:
 
 **Rename the primary key column**
 ```perl
-create_table('objects', { primary_key => 'guid' }, sub {
+$mh->create_table('objects', { primary_key => 'guid' }, sub {
   my $th = shift;
   # Other fields here
 });
@@ -172,7 +172,7 @@ create_table('objects', { primary_key => 'guid' }, sub {
 
 **Change the primary key column type**
 ```perl
-create_table('tags', { id => 'string' }, sub {
+$mh->create_table('tags', { id => 'string' }, sub {
   my $th = shift;
   # Other fields here
 });
@@ -180,7 +180,7 @@ create_table('tags', { id => 'string' }, sub {
 
 **Do not add a primary key column**
 ```perl
-create_table('categories_suppliers', { id => 0 }, sub {
+$mh->create_table('categories_suppliers', { id => 0 }, sub {
   my $th = shift;
   # Other fields here
 });
@@ -189,3 +189,108 @@ create_table('categories_suppliers', { id => 0 }, sub {
 For more detail information on how to add columns to a table see the [Migrate Table](https://github.com/juank-pa/Perl-Migrate/wiki/The-Migrate-Table).
 
 **Note:** The `id` column naming can be customized using the `db/config.pl` file. See the [setup action](https://github.com/juank-pa/Perl-Migrate/blob/master/README.md#the-setup-action).
+
+## drop_table(table_name)
+Drops a table from the database.
+
+## remove_column(table_name, column_name) Link
+Removes the column from the table definition.
+
+```perl
+$mh->remove_column('suppliers', 'qualification');
+```
+
+## remove_columns(table_name, @column_names)
+Removes the given columns from the table definition.
+
+```perl
+$mh->remove_columns('suppliers', 'qualification', 'experience');
+```
+
+## remove_foreign_key(from_table, to_table, options = {}) Link
+Removes the given foreign key from the table. Any option parameters provided will be used to generate the proper foreign key identifier to allow removing it.
+
+**Removes the foreign key on accounts.branch_id**
+
+```perl
+$mh->remove_foreign_key('accounts', 'branches');
+```
+
+**Removes the foreign key on accounts.owner_id**
+
+```perl
+$mh->remove_foreign_key('accounts', { column: :owner_id });
+```
+
+**Removes the foreign key named special_fk_name on the accounts table.**
+
+```perl
+$mh->remove_foreign_key('accounts', { name => 'special_fk_name' });
+```
+
+The options hash accepts the same keys as add_foreign_key.
+
+## remove_index(table_name, options = {})
+Removes the given index from the table.
+
+**Removes the index on branch_id in the accounts table if exactly one such index exists.**
+
+```perl
+$mh->remove_index('accounts', 'branch_id');
+```
+
+**Removes the index on branch_id in the accounts table if exactly one such index exists.**
+
+```perl
+$mh->remove_index('accounts', { column => 'branch_id' });
+```
+
+**Removes the index on branch_id and party_id in the accounts table if exactly one such index exists.**
+
+```perl
+$mh->remove_index('accounts', { column => ['branch_id', 'party_id'] });
+```
+
+**Removes the index named by_branch_party in the accounts table.**
+
+```perl
+$mh->remove_index('accounts', { name => 'by_branch_party' });
+```
+
+## remove_reference(table_name, ref_name, options = {})
+Removes the reference.
+
+```perl
+$mh->remove_reference('products', 'user');
+```
+
+## remove_timestamps(table_name)
+Removes the timestamp columns (`created_at` and `updated_at`) from the table definition.
+
+```perl
+$mh->remove_timestamps('suppliers');
+```
+
+## rename_column(table_name, column_name, new_column_name)
+Renames a column.
+
+``perl
+$mh->rename_column('suppliers', 'description', 'name');
+```
+
+## rename_index(table_name, old_name, new_name)
+Renames an index.
+
+**Rename the index_people_on_last_name index to index_users_on_last_name:**
+
+```perl
+$mh->rename_index('people', 'index_people_on_last_name', 'index_users_on_last_name');
+```
+
+## rename_table(table_name, new_name)
+Renames a table.
+
+```perl
+$mh->rename_table('octopuses', 'octopi');
+```
+
