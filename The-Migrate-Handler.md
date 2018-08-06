@@ -194,7 +194,7 @@ For more detail information on how to add columns to a table see the [Migrate Ta
 
 Drops a table from the database.
 
-## remove_column(table_name, column_name) Link
+## remove_column(table_name, column_name)
 
 Removes the column from the table definition.
 
@@ -210,7 +210,7 @@ Removes the given columns from the table definition.
 $mh->remove_columns('suppliers', 'qualification', 'experience');
 ```
 
-## remove_foreign_key(from_table, to_table, options = {}) Link
+## remove_foreign_key(from_table, to_table, options = {})
 
 Removes the given foreign key from the table. Any option parameters provided will be used to generate the proper foreign key identifier to allow removing it.
 
