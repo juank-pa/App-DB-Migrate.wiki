@@ -190,7 +190,8 @@ For more detail information on how to add columns to a table see the [Migrate Ta
 
 **Note:** The `id` column naming can be customized using the `db/config.pl` file. See the [setup action](https://github.com/juank-pa/Perl-Migrate/blob/master/README.md#the-setup-action).
 
-## drop_table(table_name)
+
+## drop_table(table_name)
 
 Drops a table from the database.
 
