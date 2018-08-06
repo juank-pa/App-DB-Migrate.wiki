@@ -126,7 +126,7 @@ $mh->add_timestamps('suppliers', { null => 0 });
 
 ### change_column(table_name, column_name, type, options = {})
 
-Changes the column's definition according to the new options. See add_column for details of the options you can use.
+Changes the column's definition according to the new options. See [add_column](#add_columntable_name-column_name-type-options--) for details of the options you can use.
 
 ```perl
 $mh->change_column('suppliers', 'name', 'string', { limit => 80 });
