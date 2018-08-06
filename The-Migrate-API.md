@@ -81,6 +81,49 @@ $mh->add_index('accounts', ['branch_id', 'party_id', 'surname'], { order => { br
 
 More options could be added by specific migrate driver plugins.
 
+### add_reference(table_name, ref_name, options = {})
+
+Adds a reference. The reference column is an `integer` by default, the `type` option can be used to specify a different type.
+
+The options hash can include the following keys:
+
+* **type:** The reference column type. Defaults to `integer`.
+* **index:** Add an appropriate index. Defaults to true. See add_index for usage of this option.
+* **foreign_key:** Add an appropriate foreign key constraint. Defaults to false. For additional foreign key options see `add_foreign_key`.
+* **null:** Whether the column allows nulls. Defaults to true.
+
+**Create a user_id bigint column**
+```perl
+$mh->add_reference('products', 'user');
+```
+Create a user_id string column
+```perl
+$mh->add_reference('products', 'user', { type => 'string' });
+```
+Create a supplier_id column with a unique index
+```perl
+$mh->add_reference('products', 'supplier', { index => { unique => 1 } });
+```
+Create a supplier_id column with a named index
+```perl
+$mh->add_reference('products', 'supplier', { index => { name => 'my_supplier_index' } });
+```
+Create a supplier_id column and appropriate foreign key
+```perl
+$mh->add_reference('products', 'supplier', { foreign_key => 1 });
+```
+Create a supplier_id column and a foreign key to the firms table
+```perl
+$mh->add_reference('products', 'supplier', { foreign_key => { to_table => 'firms' } });
+```
+
+### add_timestamps(table_name, options = {})
+Adds timestamps (`created_at` and `updated_at`) columns to `table_name`. Additional options (like `null`) are forwarded to `add_column`.
+
+```perl
+$mh->add_timestamps('suppliers', { null => 0 });
+```
+
 ## Migrate Table
 
 TODO: Provide documentation
