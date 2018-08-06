@@ -214,7 +214,7 @@ For more detail information on how to add columns to a table see the [Migrate Ta
 **Note:** The `id` column naming can be customized using the `db/config.pl` file. See the [setup action](https://github.com/juank-pa/Perl-Migrate/blob/master/README.md#the-setup-action).
 
 ## drop_join_table(table_1, table_2)
-Drops the join table specified by the given arguments. See create_join_table for details.
+Drops the join table specified by the given arguments. See [create_join_table](#create_join_tabletable_1-table_2-options--) for details.
 
 ## drop_table(table_name)
 
