@@ -96,25 +96,25 @@ The options hash can include the following keys:
 ```perl
 $mh->add_reference('products', 'user');
 ```
-Create a user_id string column
+**Create a user_id string column**
 ```perl
 $mh->add_reference('products', 'user', { type => 'string' });
 ```
-Create a supplier_id column with a unique index
+**Create a supplier_id column with a unique index**
 ```perl
 $mh->add_reference('products', 'supplier', { index => { unique => 1 } });
 ```
-Create a supplier_id column with a named index
+**Create a supplier_id column with a named index**
 ```perl
 $mh->add_reference('products', 'supplier', { index => { name => 'my_supplier_index' } });
 ```
-Create a supplier_id column and appropriate foreign key
+**Create a supplier_id column and appropriate foreign key**
 ```perl
 $mh->add_reference('products', 'supplier', { foreign_key => 1 });
 ```
-Create a supplier_id column and a foreign key to the firms table
+**Create a my_supplier column and a foreign key to the firms table**
 ```perl
-$mh->add_reference('products', 'supplier', { foreign_key => { to_table => 'firms' } });
+$mh->add_reference('products', 'supplier', { foreign_key => { column => 'my_supplier', to_table => 'firms' } });
 ```
 
 ### add_timestamps(table_name, options = {})
