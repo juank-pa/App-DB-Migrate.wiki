@@ -191,9 +191,11 @@ For more detail information on how to add columns to a table see the [Migrate Ta
 **Note:** The `id` column naming can be customized using the `db/config.pl` file. See the [setup action](https://github.com/juank-pa/Perl-Migrate/blob/master/README.md#the-setup-action).
 
 ## drop_table(table_name)
+
 Drops a table from the database.
 
 ## remove_column(table_name, column_name) Link
+
 Removes the column from the table definition.
 
 ```perl
@@ -201,6 +203,7 @@ $mh->remove_column('suppliers', 'qualification');
 ```
 
 ## remove_columns(table_name, @column_names)
+
 Removes the given columns from the table definition.
 
 ```perl
@@ -208,6 +211,7 @@ $mh->remove_columns('suppliers', 'qualification', 'experience');
 ```
 
 ## remove_foreign_key(from_table, to_table, options = {}) Link
+
 Removes the given foreign key from the table. Any option parameters provided will be used to generate the proper foreign key identifier to allow removing it.
 
 **Removes the foreign key on accounts.branch_id**
@@ -231,6 +235,7 @@ $mh->remove_foreign_key('accounts', { name => 'special_fk_name' });
 The options hash accepts the same keys as add_foreign_key.
 
 ## remove_index(table_name, options = {})
+
 Removes the given index from the table.
 
 **Removes the index on branch_id in the accounts table if exactly one such index exists.**
@@ -258,6 +263,7 @@ $mh->remove_index('accounts', { name => 'by_branch_party' });
 ```
 
 ## remove_reference(table_name, ref_name, options = {})
+
 Removes the reference.
 
 ```perl
@@ -265,6 +271,7 @@ $mh->remove_reference('products', 'user');
 ```
 
 ## remove_timestamps(table_name)
+
 Removes the timestamp columns (`created_at` and `updated_at`) from the table definition.
 
 ```perl
@@ -272,6 +279,7 @@ $mh->remove_timestamps('suppliers');
 ```
 
 ## rename_column(table_name, column_name, new_column_name)
+
 Renames a column.
 
 ``perl
@@ -279,6 +287,7 @@ $mh->rename_column('suppliers', 'description', 'name');
 ```
 
 ## rename_index(table_name, old_name, new_name)
+
 Renames an index.
 
 **Rename the index_people_on_last_name index to index_users_on_last_name:**
@@ -288,6 +297,7 @@ $mh->rename_index('people', 'index_people_on_last_name', 'index_users_on_last_na
 ```
 
 ## rename_table(table_name, new_name)
+
 Renames a table.
 
 ```perl
