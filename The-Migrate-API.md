@@ -89,7 +89,7 @@ The options hash can include the following keys:
 
 * **type:** The reference column type. Defaults to `integer`.
 * **index:** Add an appropriate index. Defaults to true. See add_index for usage of this option.
-* **foreign_key:** Add an appropriate foreign key constraint. Defaults to false. For additional foreign key options see `add_foreign_key`.
+* **foreign_key:** Add an appropriate foreign key constraint. Defaults to false. For additional foreign key options see [add_foreign_key](#add_foreign_keyfrom_table-to_table-options--).
 * **null:** Whether the column allows nulls. Defaults to true.
 
 **Create a user_id bigint column**
