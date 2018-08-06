@@ -133,7 +133,7 @@ $mh->change_column('accounts', 'description', 'text');
 
 Creates a new table with the name `table_name`. The options parameter is optional so you can pass the anonymous function in place of the options.
 
-There are two ways to work with `create_table`. You can use the block form or the regular form, like this:
+There are two ways to work with `create_table`. You can use the block form with regular or shorthand columns, like this:
 
 **Block form**
 ```perl
