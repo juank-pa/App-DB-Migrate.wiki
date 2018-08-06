@@ -32,7 +32,7 @@ Creates a foreign key for column `author_id` at table `articles` (column must ex
 ```perl
 $mh->add_foreign_key('articles', 'users', { column => 'my_author_id', primary_key => 'lng_id' });
 ```
-Creates a foreign key for column `my_author_id` at table `articles` (column must exists) that references column `lng_id` at table `authors`.
+Creates a foreign key for column `my_author_id` at table `articles` (column must exists) that references column `lng_id` at table `users`.
 
 **Creating a cascading foreign key**
 ```perl
