@@ -211,9 +211,9 @@ Removes the given columns from the table definition.
 $mh->remove_columns('suppliers', 'qualification', 'experience');
 ```
 
-## remove_foreign_key(from_table, to_table, options = {})
+## remove_foreign_key(from_table, options_or_to_table = {})
 
-Removes the given foreign key from the table. Any option parameters provided will be used to generate the proper foreign key identifier to allow removing it.
+Removes the given foreign key from the table. Option parameters provided will be used to find the proper foreign key by identifier.
 
 **Removes the foreign key on accounts.branch_id**
 
