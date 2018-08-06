@@ -235,7 +235,7 @@ $mh->remove_foreign_key('accounts', { name => 'special_fk_name' });
 
 The options hash accepts the same keys as [add_foreign_key](#add_foreign_keyfrom_table-to_table-options--).
 
-## remove_index(table_name, options = {})
+## remove_index(table_name, options_or_column = {})
 
 Removes the given index from the table.
 
@@ -245,16 +245,10 @@ Removes the given index from the table.
 $mh->remove_index('accounts', 'branch_id');
 ```
 
-**Removes the index on branch_id in the accounts table if exactly one such index exists.**
-
-```perl
-$mh->remove_index('accounts', { column => 'branch_id' });
-```
-
 **Removes the index on branch_id and party_id in the accounts table if exactly one such index exists.**
 
 ```perl
-$mh->remove_index('accounts', { column => ['branch_id', 'party_id'] });
+$mh->remove_index('accounts', ['branch_id', 'party_id']);
 ```
 
 **Removes the index named by_branch_party in the accounts table.**
