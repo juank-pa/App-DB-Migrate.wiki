@@ -215,16 +215,16 @@ $mh->remove_columns('suppliers', 'qualification', 'experience');
 
 Removes the given foreign key from the table. Option parameters provided will be used to find the proper foreign key by identifier.
 
-**Removes the foreign key on accounts.branch_id**
+**Removes the accounts foreign key named fk_accounts_branch_id**
 
 ```perl
 $mh->remove_foreign_key('accounts', 'branches');
 ```
 
-**Removes the foreign key on accounts.owner_id**
+**Removes the accounts foreign key named fk_accounts_owner_id**
 
 ```perl
-$mh->remove_foreign_key('accounts', { column: :owner_id });
+$mh->remove_foreign_key('accounts', { column => 'owner_id' });
 ```
 
 **Removes the foreign key named special_fk_name on the accounts table.**
