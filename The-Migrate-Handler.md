@@ -67,7 +67,7 @@ $mh->add_index('accounts', ['branch_id', 'party_id'], { unique => 1 });
 
 **Creating a named index**
 ```perl
-$mh->add_index('accounts', ['branch_id', 'party_id'], { unique => 1, name => 'by_branch_party' })
+$mh->add_index('accounts', ['branch_id', 'party_id'], { unique => 1, name => 'by_branch_party' });
 ```
 
 **Creating an index with a sort order (desc or asc, asc is the default)**
@@ -127,6 +127,29 @@ Changes the column's definition according to the new options. See [add_column](#
 ```perl
 $mh->change_column('suppliers', 'name', 'string', { limit => 80 });
 $mh->change_column('accounts', 'description', 'text');
+```
+
+## create_join_table(table_1, table_2, options = {})
+Creates a new join table with the name created using the lexical order of the first two arguments.
+
+```perl
+# Creates a table called 'assemblies_parts' with no id.
+create_join_table(:assemblies, :parts)
+```
+
+You can pass an options hashref which can include the following keys:
+
+* **table_name:** Sets the table name, overriding the default.
+* **column_options:** Any extra options you want appended to the columns definition.
+* **options:** Any extra options you want appended to the table definition.
+* **temporary:** Make a temporary table.
+
+Note that `create_join_table` does not create any indices by default. You'll need to use [add_index](add_indextable_name-column_name-options--) for that.
+
+**Add a backend specific options**
+
+```perl
+$mh->create_join_table('assemblies', 'parts', { options => 'ENGINE=InnoDB DEFAULT CHARSET=utf8' });
 ```
 
 ## create_table(table_name, options = {}, CODE)
