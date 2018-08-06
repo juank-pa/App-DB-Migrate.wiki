@@ -144,7 +144,7 @@ You can pass an options hashref which can include the following keys:
 * **options:** Any extra options you want appended to the table definition.
 * **temporary:** Make a temporary table.
 
-Note that `create_join_table` does not create any indices by default. You'll need to use [add_index](add_indextable_name-column_name-options--) for that.
+Note that `create_join_table` does not create any indices by default. You'll need to use [add_index](#add_indextable_name-column_name-options--) for that.
 
 **Add a backend specific options**
 
