@@ -128,3 +128,62 @@ Changes the column's definition according to the new options. See [add_column](#
 $mh->change_column('suppliers', 'name', 'string', { limit => 80 });
 $mh->change_column('accounts', 'description', 'text');
 ```
+
+## create_table(table_name, options = {}, CODE)
+
+Creates a new table with the name `table_name`. The options parameter is optional so you can pass the anonymous function in place of the options.
+
+There are two ways to work with `create_table`. You can use the block form or the regular form, like this:
+
+**Block form**
+```perl
+# create_table() passes a Migrate::Table object to the block.
+$mh->create_table('suppliers', sub {
+  my $th = shift;
+  $th->column('name', 'string', { limit => 60 });
+  # Other fields here
+});
+```
+
+**Block form, with shorthand**
+```perl
+# You can also use the column types as method calls, rather than calling the column method.
+create_table('suppliers', sub {
+  my $th = shift;
+  $th->string('name', { limit => 60 });
+  # Other fields here
+});
+```
+
+The options hash can include the following keys:
+
+* **id:** Whether to automatically add a primary key column. Defaults to true. A string can be used to specify the type of the generated primary key column.
+* **primary_key:** The name of the primary key, if one is to be added automatically. Defaults to `id`. If `id` is false, then this option is ignored.
+* **options:** Any extra options you want appended to the table definition.
+* **temporary:** Make a temporary table.
+
+**Rename the primary key column**
+```perl
+create_table('objects', { primary_key => 'guid' }, sub {
+  my $th = shift;
+  # Other fields here
+});
+```
+
+**Change the primary key column type**
+```perl
+create_table('tags', { id => 'string' }, sub {
+  my $th = shift;
+  # Other fields here
+});
+```
+
+**Do not add a primary key column**
+```perl
+create_table('categories_suppliers', { id => 0 }, sub {
+  my $th = shift;
+  # Other fields here
+});
+```
+
+For more detail information on how to add columns to a table see the [Migrate Table](https://github.com/juank-pa/Perl-Migrate/wiki/The-Migrate-Table).
