@@ -282,7 +282,7 @@ $mh->remove_timestamps('suppliers');
 
 Renames a column.
 
-``perl
+```perl
 $mh->rename_column('suppliers', 'description', 'name');
 ```
 
