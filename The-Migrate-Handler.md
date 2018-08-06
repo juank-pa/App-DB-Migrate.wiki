@@ -187,3 +187,5 @@ create_table('categories_suppliers', { id => 0 }, sub {
 ```
 
 For more detail information on how to add columns to a table see the [Migrate Table](https://github.com/juank-pa/Perl-Migrate/wiki/The-Migrate-Table).
+
+**Note:** The `id` column naming can be customized using the `db/config.pl` file. See the [setup action](https://github.com/juank-pa/Perl-Migrate/blob/master/README.md#the-setup-action).
