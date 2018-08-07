@@ -150,7 +150,7 @@ $mh->create_join_table('assemblies', 'parts');
 You can pass an options hashref which can include the following keys:
 
 * **table_name:** Sets the table name, overriding the default.
-* **column_options:** Any extra options you want appended to the columns definition.
+* **column_options:** Any extra options you want appended to the columns definition. See [add_column](#add_columntable_name-column_name-type-options--) for reference.
 * **options:** Any extra options you want appended to the table definition.
 * **temporary:** Make a temporary table.
 
