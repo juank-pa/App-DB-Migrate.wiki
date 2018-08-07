@@ -76,6 +76,14 @@ $mh->add_index('accounts', ['branch_id', 'party_id'], { unique => 1, name => 'by
 $mh->add_index('accounts', ['branch_id', 'party_id', 'surname'], { order => { branch_id => 'desc', party_id => 'asc' } });
 ```
 
+The options hash can include the following keys:
+
+* **unique:** Make the index a unique (no duplicates) index.
+* **name:** Overide the default index name.
+* **order:** Determines the index order for all columns if a string is passed or for specific columns if a hashref with column/order pairs is passed.
+* **using:** Adds a using clause to the index if the DBMS supports it.
+* **options:** Adds additional SQL options to the end of the index.
+
 More options could be added by specific migrate driver plugins.
 
 ## add_reference(table_name, ref_name, options = {})
