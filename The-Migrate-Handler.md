@@ -13,6 +13,7 @@ The `options` options (passed as a hashref) are:
 * **null:** Allows or disallows NULL values in the column.
 * **precision:** Specifies the precision for the `decimal` and `numeric` columns.
 * **scale:** Specifies the scale for the `decimal` and `numeric` columns.
+* **index:** Adds an index to the column. Default value is true. See [add_index](#add_indextable_name-column_name-options--) for more info.
 
 **Note:** The precision is the total number of significant digits, and the scale is the number of digits that can be stored following the decimal point. Please be aware of different RDBMS implementations behavior with `decimal` columns.
 
