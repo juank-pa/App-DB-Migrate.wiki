@@ -94,7 +94,7 @@ The options hash can include the following keys:
 
 * **type:** The reference column type. Defaults to `integer`.
 * **index:** Add an appropriate index. Defaults to true. See [add_index](#add_indextable_name-column_name-options--) for usage of this option.
-* **foreign_key:** Add an appropriate foreign key constraint. Defaults to false. Additionally, the foreign_key options hash can receive a `to_table` key to overwrite the table to which the foreign key points to. By default it will point to a table named after the pluralized ref_name. For additional foreign key options see [add_foreign_key](#add_foreign_keyfrom_table-to_table-options--).
+* **foreign_key:** Add an appropriate foreign key constraint. Defaults to false. Additionally, the `foreign_key` options hash can receive a `to_table` key to overwrite the table to which the foreign key points to. By default it will point to a table named after the pluralized ref_name. For additional foreign key options see [add_foreign_key](#add_foreign_keyfrom_table-to_table-options--).
 
 It also supports the same keys as [add_column](#add_columntable_name-column_name-type-options--).
 
