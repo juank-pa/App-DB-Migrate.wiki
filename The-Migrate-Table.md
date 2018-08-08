@@ -55,7 +55,7 @@ $mh->create_table('products', sub {
   $th->integer('category_id');
 });
 $mh->add_foreign_key('products', 'categories');
-$mh->add_index('products', 'tag_id', { name => 'index_taggings_on_tag_id' });
+$mh->add_index('products', 'category_id', { name => 'index_taggings_on_tag_id' });
 ```
 
 Can also be written as follows using references:
