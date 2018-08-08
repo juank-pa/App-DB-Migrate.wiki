@@ -292,7 +292,7 @@ $mh->remove_index('accounts', ['branch_id', 'party_id']);
 $mh->remove_index('accounts', { name => 'by_branch_party' });
 ```
 
-## remove_reference(table_name, ref_name, options = {})
+## remove_reference(table_name, ref_name)
 
 Removes the reference.
 
