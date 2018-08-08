@@ -153,6 +153,7 @@ You can pass an options hashref which can include the following keys:
 * **column_options:** Any extra options you want appended to the columns definition. See [add_column](#add_columntable_name-column_name-type-options--) for reference.
 * **options:** Any extra options you want appended to the table definition.
 * **temporary:** Make a temporary table.
+* **as:** SQL to use to generate the table. When this option is used, the block is ignored, as are the `id` and `primary_key` options.
 
 Note that `create_join_table` does not create any indices by default. You'll need to use [add_index](#add_indextable_name-column_name-options--) for that.
 
