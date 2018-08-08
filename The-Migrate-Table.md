@@ -45,7 +45,7 @@ There's a short-hand method for each of the type values.
 
 ## references(ref_name, options = {});
 
-It will add an appropriately-named `_id` column. Refer to [add_reference](https://github.com/juank-pa/Perl-Migrate/wiki/The-Migrate-Handler#add_referencetable_name-ref_name-options--) for appropriate hash keys.
+It will add an appropriately-named `_id` column. Refer to [add_reference](https://github.com/juank-pa/Perl-Migrate/wiki/The-Migrate-Handler#add_referencetable_name-ref_name-options--) for available hash keys.
 
 What can be written like this:
 
