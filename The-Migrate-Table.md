@@ -1,8 +1,8 @@
-When you create a new table using the [migrate handler](https://github.com/juank-pa/Perl-Migrate/wiki/The-Migrate-Handler) API create_table method a `Migrate::Table` is passed as parameter to the anonymous function. The following describes the API that this object exposes.
+When you create a new table using the [migrate handler](https://github.com/juank-pa/Perl-Migrate/wiki/The-Migrate-Handler) API [create_table](https://github.com/juank-pa/Perl-Migrate/wiki/The-Migrate-Handler#create_tabletable_name-options---code) method a `Migrate::Table` is passed as parameter to the anonymous function. The following describes the API that this object exposes.
 
 ## column(name, type, options = {})
 
-Instantiates a new column for the table. See the migrate handler [add_column](https://github.com/juank-pa/Perl-Migrate/wiki/The-Migrate-Handler) method for available options.
+Instantiates a new column for the table. See the migrate handler [add_column](https://github.com/juank-pa/Perl-Migrate/wiki/The-Migrate-Handler#add_columntable_name-column_name-type-options--) method for available options.
 
 **Examples**
 
@@ -41,11 +41,11 @@ $mh->create_table('products', sub {
 });
 ```
 
-There's a short-hand method for each of the type values declared at the top. And then there's `timestamps` that'll add `created_at` and `updated_at` as `datetimes`.
+There's a short-hand method for each of the type values.
 
 ## references(ref_name, options = {});
 
-It will add an appropriately-named `_id` column.
+It will add an appropriately-named `_id` column. Refer to [add_reference](https://github.com/juank-pa/Perl-Migrate/wiki/The-Migrate-Handler#add_referencetable_name-ref_name-options--) for appropriate hash keys.
 
 What can be written like this:
 
