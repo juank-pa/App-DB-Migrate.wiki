@@ -1,1 +1,76 @@
-TODO
+When you create a new table using the [migrate handler](https://github.com/juank-pa/Perl-Migrate/wiki/The-Migrate-Handler) API create_table method a `Migrate::Table` is passed as parameter to the anonymous function. The following describes the API that this object exposes.
+
+## column(name, type, options = {})
+
+Instantiates a new column for the table. See the migrate handler [add_column](https://github.com/juank-pa/Perl-Migrate/wiki/The-Migrate-Handler) method for available options.
+
+**Examples**
+
+```perl
+$th->column('granted', 'boolean', { index => 1 });
+```
+**Short-hand examples**
+
+Instead of calling column directly, you can also work with the short-hand definitions for the default types. They use the type as the method name instead of as a parameter and allow for multiple columns to be defined in a single statement.
+
+What can be written like this with the regular calls to column:
+
+```perl
+$mh->create_table('products', sub {
+  my $th = shift;
+  $th->column('shop_id',     'integer');
+  $th->column('creator_id',  'integer');
+  $th->column('item_number', 'string');
+  $th->column('name',        'string', { default => 'Untitled' });
+  $th->column('value',       'string', { default => 'Untitled' });
+  $th->column('created_at',  'datetime');
+  $th->column('updated_at',  'datetime');
+});
+$mh->add_index('products', 'item_number');
+```
+
+can also be written as follows using the short-hand:
+
+```perl
+$mh->create_table('products', sub {
+  my $th = shift;
+  $th->integer('shop_id', 'creator_id');
+  $th->string('item_number', { index => 1 });
+  $th->string('name', 'value', { default => 'Untitled' });
+  $th->timestamps();
+});
+```
+
+There's a short-hand method for each of the type values declared at the top. And then there's `timestamps` that'll add `created_at` and `updated_at` as `datetimes`.
+
+## references(ref_name, options = {});
+
+It will add an appropriately-named `_id` column.
+
+What can be written like this:
+
+```perl
+$mh->create_table('products', sub {
+  my $th = shift;
+  $th->integer('category_id');
+});
+$mh->add_foreign_key('products', 'categories');
+$mh->add_index('products', 'tag_id', { name => 'index_taggings_on_tag_id' });
+```
+
+Can also be written as follows using references:
+
+```perl
+$mh->create_table('products', sub {
+  my $th = shift;
+  $th->references('category', { index => { name => 'index_taggings_on_tag_id' }, foreign_key => 1 });
+});
+```
+
+## timestamps(options = {})
+
+Appends `datetime` columns `created_at` and `updated_at` to the table.
+
+```perl
+$th->timestamps({ null => 0 });
+```
