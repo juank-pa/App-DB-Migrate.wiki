@@ -1,4 +1,4 @@
-Every migration file will pass two parameteres. The first one `$mh` is `Migrate::Handler` object that allows performing specific schema changes to a database. The following describes the migration handler API:
+Every migration file will pass two parameteres. The first one `$mh` is `App::DB::Migrate::Handler` object that allows performing specific schema changes to a database. The following describes the migration handler API:
 
 ## add_column(table_name, column_name, type, options = {})
 
@@ -48,7 +48,7 @@ The options hash can include the following keys:
 * **on_delete:** Action that happens ON DELETE. Valid values are `nullify`, `cascade` and `restrict`.
 * **on_update:** Action that happens ON UPDATE. Valid values are `nullify`, `cascade` and `restrict`.
 
-**Note:** The `id` column naming can be customized using the `db/config.pl` file. See the [setup action](https://github.com/juank-pa/Perl-Migrate/blob/master/README.md#the-setup-action).
+**Note:** The `id` column naming can be customized using the `db/config.pl` file. See the [setup action](https://github.com/juank-pa/App-DB-Migrate/blob/master/README.md#the-setup-action).
 
 ## add_index(table_name, column_name, options = {})
 
@@ -171,7 +171,7 @@ There are two ways to work with `create_table`. You can use the block form with 
 
 **Block form**
 ```perl
-# create_table() passes a Migrate::Table object to the block.
+# create_table() passes a App::DB::Migrate::Table object to the block.
 $mh->create_table('suppliers', sub {
   my $th = shift;
   $th->column('name', 'string', { limit => 60 });
@@ -225,9 +225,9 @@ $mh->create_table('categories_suppliers', { id => 0 }, sub {
 $mh->create_table('long_query', { temporary => true, as => 'SELECT * FROM orders INNER JOIN line_items ON order_id=orders.id' });
 ```
 
-For more detail information on how to add columns to a table see the [Migrate Table](https://github.com/juank-pa/Perl-Migrate/wiki/The-Migrate-Table).
+For more detail information on how to add columns to a table see the [Migrate Table](https://github.com/juank-pa/App-DB-Migrate/wiki/The-Migrate-Table).
 
-**Note:** The `id` column naming can be customized using the `db/config.pl` file. See the [setup action](https://github.com/juank-pa/Perl-Migrate/blob/master/README.md#the-setup-action).
+**Note:** The `id` column naming can be customized using the `db/config.pl` file. See the [setup action](https://github.com/juank-pa/App-DB-Migrate/blob/master/README.md#the-setup-action).
 
 ## drop_join_table(table_1, table_2)
 Drops the join table specified by the given arguments. See [create_join_table](#create_join_tabletable_1-table_2-options--) for details.
